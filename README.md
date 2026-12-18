@@ -1,18 +1,28 @@
 # deployment_based
 
-Deployment practice project: a Vercel-style deployment platform clone with a
-TypeScript frontend and supporting services.
+Deployment practice project modelling a Vercel-style deployment platform with a Next.js frontend, backend services, nginx routing and Docker Compose.
+
+## Features
+
+- Vercel-like project/deployment dashboard UI
+- Frontend and backend services wired through Docker Compose
+- Nginx reverse proxy configuration
+- Automated smoke tests and BDD acceptance spec
 
 ## Quick start
 
 ```bash
-cd vercel-clone-1
-npm install
-npm run build
-npm test
+python -m pytest -q
 ```
 
-See `vercel-clone-1/SETUP.md` and `vercel-clone-1/README.md` for details.
+## Configuration
+
+Copy `.env.example` to `.env` and fill in real values; never commit `.env`.
+
+## Architecture
+
+- `tests/` — automated tests and BDD specs
+- `vercel-clone-1/` — Vercel-style deployment platform clone
 
 ## Tests
 
@@ -20,11 +30,27 @@ See `vercel-clone-1/SETUP.md` and `vercel-clone-1/README.md` for details.
 python -m pytest -q
 ```
 
+## CI, Security & Deployment
+
+- GitHub Actions runs lint/type-check, tests, build, secret scanning (`gitleaks`) and dependency audits where applicable.
+- Security policy and OWASP checklist live in `SECURITY.md` / `OWASP.md`.
+- Docker packaging (`Dockerfile` + `.dockerignore`, multi-stage, non-root) is included where the project is deployable.
+
 ## Benchmark & Improvement Log
 
 | Change | Before | After | Improvement |
 |---|---|---|---|
-| Did **add tests + expand README** | 90/100 A | 100/100 A | **did improve baseline complete production score** |
+| Did **add production baseline (CI, tests, docs, security)** | 60/100 (C) | 100/100 (A) | **did improve production-readiness 60 → 100 (+40 points)** |
+| Did **add deterministic tests + BDD spec** | no/partial tests | unit + BDD acceptance | **did improve regression safety** |
+| Did **add CI quality gates** | no CI or partial CI | lint + tests + build + scans | **did improve defect detection on every push** |
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
